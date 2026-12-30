@@ -1,111 +1,63 @@
-# Stock Predictor App
+# Stock Market Direction Predictor
 
-A machine learning project that uses historical S&P 500 market data to predict whether the market will move up or down on the following trading day. The project leverages Yahoo Finance data and a Random Forest classification model to generate predictions and evaluate performance.
+A Python-based machine learning project that analyzes historical S&P 500 market data and uses a Random Forest classifier to estimate the direction of the next trading day's market close.
+
+The project explores financial time-series data, feature engineering, supervised learning, and model evaluation through an interactive Jupyter Notebook.
 
 ## Overview
 
-This project demonstrates an end-to-end machine learning workflow for financial market prediction:
+Stock Predictor implements an end-to-end machine learning workflow using historical market data retrieved through Yahoo Finance.
 
-* Download historical S&P 500 data from Yahoo Finance
-* Clean and preprocess market data
-* Engineer prediction targets
-* Train a Random Forest classifier
-* Generate market direction predictions
-* Evaluate model performance using historical test data
+The model frames market prediction as a binary classification problem:
 
-The project is intended for educational purposes and provides hands-on experience with data science, machine learning, and financial data analysis.
+- **1 — Up:** The next trading day's closing price is higher than the current closing price.
+- **0 — Not up:** The next trading day's closing price is unchanged or lower.
+
+The goal is to explore whether historical market information can provide useful signals for classifying short-term market direction.
 
 ## Features
 
-* Historical S&P 500 data retrieval using Yahoo Finance
-* Data preprocessing and feature engineering
-* Binary classification of market direction
-* Random Forest machine learning model
-* Train/test split evaluation
-* Performance analysis and prediction reporting
+- Historical S&P 500 data retrieval using Yahoo Finance.
+- Financial time-series preprocessing with Pandas.
+- Exploration of historical market behavior.
+- Feature preparation using OHLCV market data.
+- Next-trading-day direction target construction.
+- Random Forest classification.
+- Model training and testing.
+- Prediction generation and performance evaluation.
+- Visual analysis using Matplotlib.
 
-## Technologies Used
+## Machine Learning Approach
 
-* Python
-* Jupyter Notebook
-* Pandas
-* NumPy
-* Scikit-learn
-* yfinance
-* Matplotlib
+### Data Source
 
-## Project Structure
+The project retrieves historical S&P 500 index data using the Yahoo Finance ticker:
 
-```text
-stock_predictor_app/
-│
-├── stock_trader.ipynb      # Main notebook
-├── requirements.txt        # Project dependencies
-├── README.md               # Documentation
-├── .gitignore
-└── venv/                   # Virtual environment (excluded from Git)
-```
+`^GSPC`
 
-## Installation
+The notebook requests the available historical data and works with daily market observations.
 
-### Clone the Repository
+### Input Features
 
-```bash
-git clone https://github.com/YOUR_USERNAME/stock-predictor-app.git
-cd stock-predictor-app
-```
+The model uses standard market data fields:
 
-### Create a Virtual Environment
+| Feature | Description |
+|---|---|
+| Open | Opening index value |
+| High | Highest index value during the session |
+| Low | Lowest index value during the session |
+| Close | Closing index value |
+| Volume | Reported trading volume |
 
-```bash
-python -m venv venv
-```
+### Prediction Target
 
-Activate the environment:
+The target represents whether the next trading day's close is higher than the current close.
 
-macOS/Linux:
+This transforms the problem into a binary classification task rather than attempting to predict an exact future index value.
 
-```bash
-source venv/bin/activate
-```
+### Model
 
-Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-### Install Dependencies
-
-```bash
-pip install pandas numpy yfinance scikit-learn matplotlib jupyter
-```
-
-## Running the Project
-
-Launch Jupyter Notebook:
-
-```bash
-jupyter notebook
-```
-
-Open:
-
-```text
-stock_trader.ipynb
-```
-
-Run all cells to:
-
-1. Download S&P 500 historical data
-2. Create prediction targets
-3. Train the Random Forest model
-4. Generate predictions
-5. Evaluate results
-
-## Machine Learning Model
-
-The project uses a Random Forest Classifier with:
+The project uses Scikit-learn's `RandomForestClassifier` with the following configuration:
 
 ```python
 RandomForestClassifier(
@@ -115,50 +67,138 @@ RandomForestClassifier(
 )
 ```
 
-### Input Features
+The model combines multiple decision trees to generate a classification based on historical market features.
 
-* Open
-* High
-* Low
-* Close
-* Volume
+## Technology Stack
 
-### Target Variable
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Jupyter Notebook | Interactive development and experimentation |
+| Pandas | Data manipulation and preprocessing |
+| NumPy | Numerical operations |
+| yfinance | Historical market data retrieval |
+| Scikit-learn | Random Forest classification |
+| Matplotlib | Data visualization |
 
-The target is whether the market closes higher on the next trading day.
+## Project Structure
 
-* 1 = Market increases
-* 0 = Market decreases or remains unchanged
+```text
+Stock_Predictor/
+│
+├── stock_trader.ipynb   # Main machine learning notebook
+├── README.md            # Project documentation
+└── .gitignore           # Files excluded from version control
+```
 
-## Educational Objectives
+## Getting Started
 
-This project demonstrates:
+### Prerequisites
 
-* Financial data collection
-* Feature engineering
-* Classification models
-* Model training and testing
-* Performance evaluation
-* Python data science workflows
+- Python 3.10 or newer recommended
+- Git
+- Jupyter Notebook or JupyterLab
 
-## Future Improvements
+### 1. Clone the Repository
 
-Potential enhancements include:
+```bash
+git clone https://github.com/Vikas-Krishna1/Stock_Predictor.git
+cd Stock_Predictor
+```
 
-* Additional technical indicators
-* Moving averages
-* RSI and MACD indicators
-* Hyperparameter tuning
-* Cross-validation
-* Deep learning models
-* Real-time prediction dashboard
-* Streamlit web application deployment
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+**Windows**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install pandas numpy yfinance scikit-learn matplotlib jupyter
+```
+
+### 4. Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open `stock_trader.ipynb` and execute the notebook cells in order.
+
+## Workflow
+
+The notebook follows this general process:
+
+```text
+Yahoo Finance
+     |
+     v
+Historical S&P 500 Data
+     |
+     v
+Data Exploration
+     |
+     v
+Preprocessing and
+Target Construction
+     |
+     v
+Random Forest Classifier
+     |
+     v
+Market Direction Prediction
+     |
+     v
+Model Evaluation
+```
+
+## Scope and Limitations
+
+This is an educational machine learning project, not a production trading system.
+
+Important limitations include:
+
+- Historical patterns do not reliably predict future market behavior.
+- Market conditions can change over time.
+- Classification performance does not establish investment profitability.
+- Model evaluation depends on the quality of the train/test methodology.
+- The notebook does not constitute a live trading platform or automated execution system.
+
+Future improvements could include walk-forward validation, additional technical indicators, probability calibration, benchmark comparisons, and more rigorous out-of-sample evaluation.
+
+## Future Development
+
+Potential extensions include:
+
+- Moving averages and momentum indicators.
+- RSI and MACD feature engineering.
+- Hyperparameter optimization.
+- Time-series cross-validation.
+- Comparison with logistic regression and gradient boosting.
+- Improved prediction reporting and visualization.
+- A separate interactive application for exploring model results.
 
 ## Disclaimer
 
-This project is intended for educational and research purposes only. It does not provide financial advice, investment recommendations, or guarantees of future market performance. Always conduct independent research before making investment decisions.
+This project is intended for educational and research purposes only. It does not provide financial advice, investment recommendations, or guarantees of future market performance. Model predictions should not be treated as a basis for financial decisions.
 
 ## Author
 
-Vikas Krishna
-
+**Vikas Krishna**  
+GitHub: [Vikas-Krishna1](https://github.com/Vikas-Krishna1)
